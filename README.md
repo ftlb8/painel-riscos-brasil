@@ -3,7 +3,8 @@
 Site gratuito com guias de preparação para emergências no Brasil e um painel de riscos por estado.
 
 - `site/index.html`: página inicial.
-- `site/guia-essencial.html` e `site/guia-avancado.html`: guias, que também podem ser baixados.
+- `site/emergencias.html`, `crises.html`, `digital.html`, `financeiro.html`, `treino.html` e `apoio.html`: guias, que também podem ser baixados. No site, o endereço vai sem `.html`.
+- `site/guia-*.html` e `site/mulheres.html`: só levam os endereços antigos aos novos.
 - `site/resumo-*.pdf`: resumo de uma folha para imprimir.
 - `site/riscos.html`: painel de riscos.
 - `coletar.py`: lê as fontes oficiais e grava `site/data.json`. Usa só a biblioteca padrão do Python.
