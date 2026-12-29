@@ -13,3 +13,7 @@ Site gratuito com guias de preparação para emergências no Brasil e um painel 
 Fontes do painel: Inmet, InfoDengue (Fiocruz e FGV), ONS, Sabesp, IBGE pelo Banco Central.
 
 O site não substitui os alertas da Defesa Civil. Em emergência, ligue 199, 193 ou 192.
+
+## Licença
+
+Conteúdo sob CC BY-NC-SA 4.0. Veja [LICENSE.md](LICENSE.md).
