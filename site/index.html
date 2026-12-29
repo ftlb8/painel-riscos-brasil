@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel de riscos Brasil</title>
+<meta name="claude:search" content="Painel em português que reúne sinais de risco para o Brasil: avisos de tempo severo por estado, dengue nas capitais, reservatórios de energia e de água, preço da comida, combustível, bancos e Pix, ataques digitais e guerras. A pessoa escolhe o estado em um mapa de quadrados e vê cada leitura com data, regra e fonte. Parecido com um painel de alerta ou monitor de situação.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--band:light-dark(#d5dbe0,#23282d);--tile:light-dark(#fff,#363d44);--ink:light-dark(#111417,#f1f3f4);--mute:light-dark(#4a535b,#b3bcc4);--line:light-dark(#c9d0d6,#3a4249);--link:light-dark(#0b4a8f,#9cc9ff);--red:#d92a1c;--or:#ff9330;--ye:#ffd83d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(31px,4.6vw,52px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:18px;line-height:1.25}
+p{margin:0}a{color:var(--link);text-underline-offset:3px}
+.b{padding:clamp(22px,3.4vw,48px) max(5vw,16px)}.b>div{max-width:1160px;margin:auto}
+.top{background:var(--band)}.hero{display:grid;gap:26px 48px}
+.name{font-weight:600;margin-bottom:14px}.lead{margin-top:14px;max-width:52ch}.when{margin-top:14px;font-size:14px;color:var(--mute)}
+#velho{background:var(--ye);color:#111;padding:12px 14px;margin-top:14px;font-weight:500}#velho a{color:#111}
+#mapa{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:460px;width:100%}
+#mapa button{aspect-ratio:1;border:0;background:var(--tile);color:var(--ink);font:600 16px "Inter Tight",Inter,sans-serif;cursor:pointer;padding:0;min-height:44px}
+#mapa .sd{background:none;box-shadow:inset 0 0 0 1px var(--mute)}#mapa .s1{background:var(--ye);color:#111}#mapa .s2{background:var(--or);color:#111}#mapa .s3{background:var(--red);color:#fff}
+#mapa [aria-pressed=true]{box-shadow:0 0 0 3px var(--band),0 0 0 6px var(--ink);z-index:1}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.leg{font-size:14px;color:var(--mute);margin-top:12px}
+.esc{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+select{font:600 16px Inter,sans-serif;height:46px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;max-width:100%}
+details{border-top:1px solid var(--line)}.lista{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:15px 0;align-items:center}summary::-webkit-details-marker{display:none}
+summary span.r{grid-column:1;color:var(--mute);line-height:1.4}
+.n{grid-row:1/3;grid-column:2;font-weight:600;font-size:14px;padding:5px 10px;background:var(--band);white-space:nowrap}
+.n.s1{background:var(--ye);color:#111}.n.s2{background:var(--or);color:#111}.n.s3{background:var(--red);color:#fff}.n.x{background:none;box-shadow:inset 0 0 0 1px var(--mute);color:var(--mute)}
+.d{padding:0 0 20px;max-width:72ch;display:grid;gap:10px}.d .q{font-size:14px;color:var(--mute)}
+.av{padding-left:14px;border-left:6px solid var(--line)}.av.s1{border-color:var(--ye)}.av.s2{border-color:var(--or)}.av.s3{border-color:var(--red)}
+.bar{position:relative;height:26px;background:var(--band);margin:6px 0 30px}.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}.bar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--red)}.bar span{position:absolute;top:32px;font-size:13px;color:var(--mute);white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:11px 16px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tel{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px 24px;margin-top:20px}.tel b{display:block;font:700 40px/1 "Inter Tight",Inter,sans-serif}
+.txt{display:grid;gap:12px;max-width:72ch;margin-top:18px}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1fr) minmax(300px,440px);align-items:center}}
+@media(max-width:600px){table thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:1px 0}td:first-child{font-weight:600}td:nth-child(3)::before{content:"Última leitura: "}}
+</style></head><body>
+<header class="b top"><div class="hero"><div>
+<p class="name">Painel de riscos Brasil</p>
+<h1 id="tit">Avisos de risco por estado</h1>
+<p class="lead" id="lead">Carregando as últimas leituras…</p>
+<p class="when" id="when"></p><p id="velho" hidden></p></div>
+<div><div id="mapa" role="group" aria-label="Escolha o estado"></div>
+<p class="leg" id="leg">Cor do aviso de tempo mais grave do Inmet nas próximas 24 horas. Toque em um estado.</p></div></div></header>
+<main>
+<section class="b" id="estado"><div><div class="esc"><h2 id="uft">Seu estado</h2><select id="uf" aria-label="Estado"></select></div><div class="lista" id="lu"></div></div></section>
+<section class="b" id="pais" style="padding-top:0"><div><h2 style="margin-bottom:18px">No país e no mundo</h2><div class="lista" id="lp"></div></div></section>
+<section class="b top" id="emergencia"><div><h2>Em emergência, ligue</h2>
+<div class="tel"><p><b>193</b>Bombeiros</p><p><b>192</b>SAMU</p><p><b>199</b>Defesa Civil</p><p><b>190</b>Polícia Militar</p></div>
+<div class="txt"><p>Para receber alertas da Defesa Civil no celular, mande um SMS com o seu CEP para <b>40199</b>. O serviço é gratuito. <a href="https://www.gov.br/pt-br/servicos/solicitar-cadastro-para-recebimento-de-avisos-e-alertas-de-desastres">Como funciona</a></p>
+<p>Este painel ajuda a acompanhar a situação. Ordens e alertas oficiais vêm da Defesa Civil e chegam antes daqui.</p></div></div></section>
+<section class="b" id="fontes"><div><h2>De onde vêm os dados</h2>
+<div class="txt"><p>Cada fonte publica no seu ritmo. A tabela mostra o ritmo da fonte e quando este painel a leu pela última vez.</p></div>
+<table style="margin-top:14px"><thead><tr><th>Dado</th><th>A fonte atualiza</th><th>Última leitura</th></tr></thead><tbody id="tf"></tbody></table>
+<div class="txt"><h3>Como ler os níveis</h3>
+<p>Nos avisos de tempo, as cores são as do Inmet: amarelo é perigo potencial, laranja é perigo e vermelho é grande perigo. O estado só ganha cor no mapa quando o aviso cobre a capital ou pelo menos 10% dos municípios.</p>
+<p>Nos demais riscos há três níveis: normal, atenção e alto. A regra aparece ao abrir cada item. Quase todas são limites escolhidos pelo autor do painel, sem validação de um órgão oficial.</p>
+<p>“Sem dado” significa que o painel não acompanha aquilo no seu estado, ou que a leitura falhou.</p>
+<h3>O que ainda falta</h3>
+<p>Falta de luz por bairro, nível dos rios, risco de deslizamento, qualidade do ar e reservatórios de água fora de São Paulo e do Rio de Janeiro.</p></div></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NOME={AC:'Acre',AL:'Alagoas',AM:'Amazonas',AP:'Amapá',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MG:'Minas Gerais',MS:'Mato Grosso do Sul',MT:'Mato Grosso',PA:'Pará',PB:'Paraíba',PE:'Pernambuco',PI:'Piauí',PR:'Paraná',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RO:'Rondônia',RR:'Roraima',RS:'Rio Grande do Sul',SC:'Santa Catarina',SE:'Sergipe',SP:'São Paulo',TO:'Tocantins'};
+const POS={RR:[1,2],AP:[1,4],AM:[2,2],PA:[2,3],MA:[2,4],CE:[2,5],RN:[2,6],AC:[3,1],RO:[3,2],TO:[3,3],PI:[3,4],PB:[3,5],PE:[3,6],MT:[4,2],GO:[4,3],BA:[4,4],SE:[4,5],AL:[4,6],MS:[5,2],DF:[5,3],MG:[5,4],ES:[5,5],SP:[6,3],RJ:[6,4],PR:[7,3],SC:[8,3],RS:[9,3]};
+const COR=['','amarelo','laranja','vermelho'],NIV=['Normal','Atenção','Alto'],CL=['','s1','s3'];
+const nf=(x,c=1)=>Number(x).toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const dia=s=>{const p=String(s).split(/[-T ]/);return p[2]?`${+p[2]}/${p[1]}/${p[0]}`:`${MES[p[1]-1]}/${p[0]}`};
+const hora=s=>new Date(s).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',',' às');
+const url=u=>/^https:\/\/[^\s"'<>]+$/.test(u||'')?u:'#';
+const fonte=(t,u)=>`<a href="${esc(url(u))}">${esc(t)}</a>`;
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
+const item=(t,r,cls,chip,corpo)=>`<details><summary><h3>${esc(t)}</h3><span class="r">${esc(r)}</span><span class="n ${cls}">${esc(chip)}</span></summary><div class="d">${corpo}</div></details>`;
+const niv=(t,n,r,corpo)=>item(t,r,n==null?'x':CL[n],n==null?'Sem dado':NIV[n],corpo);
+const DIA=864e5;let D,uf='SP';try{uf=localStorage.getItem('uf')||'SP'}catch{}if(!NOME[uf])uf='SP';
+const vale=a=>{const t=Date.now();return Date.parse(a.fim)>t&&Date.parse(a.ini)<t+DIA};
+const cobre=(a,u)=>a.capitais.includes(u)||(a.ufs[u]||0)/D.municipios[u]>=.1;
+const pior=u=>D.avisos?Math.max(0,...D.avisos.filter(a=>vale(a)&&cobre(a,u)).map(a=>a.sev)):0;
+const falta='<p>Não foi possível ler esta fonte. Consulte o órgão responsável.</p>';
+function topo(){
+ const A=(D.avisos||[]).filter(vale),s=Math.max(0,...A.map(a=>a.sev)),M=A.filter(a=>a.sev===s),us=Object.keys(NOME).filter(u=>M.some(a=>cobre(a,u)));
+ if(D.avisos&&s&&us.length){const e=us.filter(u=>u!=='DF').length,df=us.includes('DF'),on=lista([e?`${e} ${e>1?'estados':'estado'}`:'',df?'DF':''].filter(Boolean)).replace(' e DF',' e no DF').replace(/^DF$/,'1 unidade: DF');
+  const tipos=[...new Set(M.map(a=>a.tipo.toLowerCase()))];
+  $('tit').textContent=`Alerta ${COR[s]} de ${lista(tipos)} em ${on}`;
+  $('lead').textContent=`${lista(us.map(u=>NOME[u]))}. Os avisos já valem ou começam nas próximas 24 horas, e o último termina em ${hora(M.map(a=>a.fim).sort().at(-1))}.`}
+ else if(D.avisos){$('tit').textContent='Nenhum aviso de tempo severo nas próximas 24 horas';$('lead').textContent='Escolha o estado para ver os outros riscos.'}
+ else{$('tit').textContent='Os avisos do Inmet não puderam ser lidos';$('lead').textContent='Consulte o site do Inmet. Os outros riscos estão abaixo.'}
+ const l=D.lido.avisos,h=l?(Date.now()-Date.parse(l))/36e5:1e9;
+ $('when').textContent=l?`Avisos lidos no Inmet em ${hora(l)}, horário de Brasília.`:'';
+ $('velho').hidden=h<=3;if(h>3)$('velho').innerHTML=`${l?`Esta leitura tem ${h<48?Math.round(h)+' horas':Math.round(h/24)+' dias'}`:'Sem leitura recente'}, e avisos novos podem ter saído. <a href="https://alertas2.inmet.gov.br/">Veja os avisos de agora no Inmet</a>`;
+}
+function mapa(){
+ $('leg').textContent=D.avisos?'Cor do aviso de tempo mais grave do Inmet nas próximas 24 horas. Branco ou cinza: sem aviso. Toque em um estado.':'Mapa sem cores porque a leitura do Inmet falhou. Toque em um estado para ver o resto.';
+ $('mapa').innerHTML=Object.entries(POS).map(([u,[l,c]])=>{const p=pior(u);return `<button id="m-${u}" class="${D.avisos?'s'+p:'sd'}" style="grid-area:${l}/${c}" aria-pressed="${u===uf}" aria-label="${NOME[u]}${!D.avisos?', sem leitura':p?', aviso '+COR[p]:', sem aviso'}">${u}</button>`}).join('');
+}
+function estado(){
+ const cap=D.capitais[uf],o=[];$('uft').textContent=NOME[uf];$('uf').value=uf;
+ if(!D.avisos)o.push(item('Tempo severo','A leitura do Inmet falhou','x','Sem dado',falta));
+ else{const A=D.avisos.filter(a=>vale(a)&&a.ufs[uf]),p=pior(uf);
+  o.push(item('Tempo severo',A.length?lista([...new Set(A.map(a=>`${a.tipo.toLowerCase()} (${COR[a.sev]})`))]).replace(/^./,c=>c.toUpperCase()):'Nenhum aviso para as próximas 24 horas',p?'s'+p:'',p?'Aviso '+COR[p]:'Sem aviso',
+   A.map(a=>`<div class="av s${a.sev}"><b>${esc(a.tipo)}, aviso ${COR[a.sev]}</b><br>De ${hora(a.ini)} até ${hora(a.fim)}. Cobre ${uf==='DF'?'o Distrito Federal':`${a.ufs[uf]} de ${D.municipios[uf]} municípios${a.capitais.includes(uf)?', incluindo '+esc(cap):`, sem ${esc(cap)}`}`}.<br>${a.riscos.map(esc).join(' ')}<br><span class="q">${a.instrucoes.map(esc).join(' ')}</span></div>`).join('')+`<p class="q">Fonte: ${fonte('Inmet','https://alertas2.inmet.gov.br/')}</p>`))}
+ for(const n of D.noticias)if(n.soUf&&n.porUf[uf]){const x=n.porUf[uf];o.push(niv(n.risco,x.nivel,x.resumo,noti({...n,...x})))}
+ const g=D.dengue&&D.dengue[uf];
+ if(g){const v=(Date.now()-Date.parse(g.semana+'T12:00-03:00'))/DIA>35,dn=g.nivel>=4?2:g.nivel===3?1:0;
+  o.push(niv(uf==='DF'?'Dengue no Distrito Federal':`Dengue em ${cap}`,v?null:dn,`${nf(g.inc)} casos por 100 mil habitantes na semana`,`<p>Estimativa de ${nf(g.casos,0)} casos na semana iniciada em ${dia(g.semana)}. ${g.antes!=null?`Cinco semanas antes eram ${nf(g.antes)} por 100 mil.`:''} A escala do InfoDengue vai de 1 a 4, e a cidade está no nível ${g.nivel}.</p><p class="q">Regra: nível 3, transmissão sustentada, conta como atenção. Nível 4, epidemia, conta como alto. Fonte: ${fonte('InfoDengue, Fiocruz e FGV','https://info.dengue.mat.br/')}</p>`))}
+ else o.push(niv(`Dengue em ${cap}`,null,'A leitura falhou',falta));
+ const barra=(p,m)=>`<div class="bar" role="img" aria-label="${nf(p)}%"><i style="width:${Math.min(100,p)}%"></i>${m.map(([x,t])=>`<u style="left:${x}%"></u><span style="left:${x}%">${t}</span>`).join('')}</div>`;
+ if(uf==='SP'&&D.sabesp){const a=D.sabesp;o.push(niv('Água na Grande São Paulo',a.pct<=30?2:a.pct<=40?1:0,`Represas com ${nf(a.pct)}% do volume útil`,`${barra(a.pct,[[30,'30% alto']])}<p>O Cantareira está com ${nf(a.cantareira)}%. Dado de ${dia(a.data)}.</p><p class="q">Regra: 40% ou menos é atenção, 30% ou menos é alto. Vale só para a região metropolitana. Fonte: ${fonte('Sabesp','https://mananciais.sabesp.com.br/')}</p>`))}
+ else if(uf==='RJ'&&D.paraiba){const a=D.paraiba;o.push(niv('Água do Paraíba do Sul',a.pct<=20?2:a.pct<=40?1:0,`Reservatórios com ${nf(a.pct)}% do volume útil`,`${barra(a.pct,[[20,'20% alto']])}<p>A bacia abastece a região metropolitana do Rio pelo sistema Guandu. Dado de ${dia(a.data)}. Falhas na rede de distribuição não aparecem aqui.</p><p class="q">Regra: 40% ou menos é atenção, 20% ou menos é alto. Média dos quatro reservatórios, calculada pelo painel. Fonte: ${fonte('ONS','https://dados.ons.org.br/')}</p>`))}
+ else if(uf==='SP'||uf==='RJ')o.push(niv('Água',null,'A leitura falhou',falta));
+ else o.push(niv('Água',null,'O painel ainda não acompanha a água neste estado','<p>Consulte a companhia de saneamento do estado.</p>'));
+ if(D.cortes){const lim=Date.now()-7*DIA,c=D.cortes.filter(x=>x.uf===uf&&Date.parse(x.quando.replace(' ','T')+':00-03:00')>lim);
+  o.push(item('Cortes na rede elétrica principal',c.length?`${c.length} nos últimos 7 dias`:'Nenhum registro nos últimos 7 dias','x','Informativo',(c.length?c.map(x=>`<p>${hora(x.quando.replace(' ','T')+':00-03:00')}, ${esc(x.empresa)}: ${x.mw} MW cortados, ${x.min} min em média.</p>`).join(''):'')+`<p>Conta falhas na rede que o ONS acompanha. Quedas de luz de rua ou de bairro ficam com a distribuidora.</p><p class="q">Fonte: ${fonte('ONS','https://dados.ons.org.br/')}</p>`))}
+ $('lu').innerHTML=o.join('');
+}
+const noti=n=>{const v=(Date.now()-Date.parse(n.lido+'T12:00-03:00'))/DIA;return `<p>${esc(n.texto)}</p>${v>8?`<p><b>Lido há ${Math.round(v)} dias. Pode ter mudado.</b></p>`:''}<p class="q">Regra: ${esc(n.regra)} Informação de ${dia(n.data)}, lida em ${dia(n.lido)}. Fonte: ${fonte(n.fonte,n.url)}${n.fonte2?' e '+fonte(n.fonte2,n.url2):''}</p>`};
+function pais(){
+ const o=[],r=D.reservatorios;
+ if(r){const p=r.SE.pct;o.push(niv('Energia',p<=25?2:p<=40?1:0,`Reservatórios do Sudeste e Centro-Oeste com ${nf(p)}%`,`<div class="bar" role="img" aria-label="${nf(p)}%"><i style="width:${p}%"></i><u style="left:20.3%"></u><span style="left:20.3%">20,3%, mínima de 2001</span></div><p>Essa região guarda a maior parte da água usada para gerar energia no país. Em 2001, ano do racionamento, o mínimo foi 20,3%. Em 2014 chegou a 13,1% e em 2021 a 14,9%, sem racionamento.</p><p>Outras regiões: Sul ${nf(r.S.pct)}%, Nordeste ${nf(r.NE.pct)}%, Norte ${nf(r.N.pct)}%. Dado de ${dia(r.SE.data)}. A bandeira tarifária de janeiro de 2027 é verde, sem custo extra na conta (${fonte('Aneel','https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/ano-novo-comeca-com-bandeira-tarifaria-verde-em-janeiro')}).</p><p class="q">Regra: 40% ou menos é atenção, 25% ou menos é alto. Fonte: ${fonte('ONS','https://dados.ons.org.br/')}</p>`))}else o.push(niv('Energia',null,'A leitura falhou',falta));
+ const c=D.comida;
+ if(c){const n=c.a12>=13.5||c.ritmo3>=17?2:c.a12>=10.4||c.ritmo3>=12.5?1:0;o.push(niv('Preço da comida',n,`Alta de ${nf(c.a12)}% em 12 meses, com ritmo recente ${c.ritmo3>c.a12?'maior':'menor'}`,`<p>No ritmo dos últimos três meses, a alta em um ano seria de ${nf(c.ritmo3)}%. Dado de ${dia(c.mes)}, do grupo alimentação e bebidas do IPCA.</p><p class="q">Regra: atenção quando a alta em 12 meses passa de 10,4% ou o ritmo de três meses passa de 12,5% ao ano, mais que em três de cada quatro meses entre 2000 e 2025. Alto a partir de 13,5% ou 17%. Fonte: ${fonte('IBGE, pelo Banco Central','https://www3.bcb.gov.br/sgspub/')}</p>`))}else o.push(niv('Preço da comida',null,'A leitura falhou',falta));
+ for(const n of D.noticias)if(!n.soUf){const x=n.porUf&&n.porUf[uf];o.push(niv(x?`${n.risco} em ${NOME[uf]}`:n.risco,(x||n).nivel,(x||n).resumo,noti({...n,...x})))}
+ $('lp').innerHTML=o.join('');
+}
+function fontes(){
+ const L=D.lido,h=k=>L[k]?hora(L[k]):'falhou',nl=D.noticias.map(n=>n.lido).sort()[0];
+ $('tf').innerHTML=[['Avisos de tempo, Inmet','a qualquer momento',h('avisos')],['Reservatórios de energia, ONS','uma vez por dia',h('reservatorios')],['Cortes na rede principal, ONS','uma vez por dia',h('cortes')],['Represas de São Paulo, Sabesp','uma vez por dia',h('sabesp')],['Paraíba do Sul, ONS','uma vez por dia',h('paraiba')],['Dengue nas capitais, InfoDengue','uma vez por semana, com cerca de duas semanas de atraso',h('dengue')],['Preço da comida, IBGE','uma vez por mês',h('comida')],['Combustível, bancos, ataques, epidemias e guerras','leitura de notícias e boletins, feita à parte',dia(nl)]].map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+}
+const tudo=()=>{topo();mapa();estado();pais();fontes()};
+const vai=u=>{uf=u;try{localStorage.setItem('uf',u)}catch{}mapa();estado();pais()};
+$('uf').innerHTML=Object.entries(NOME).sort((a,b)=>a[1].localeCompare(b[1],'pt')).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('uf').addEventListener('change',e=>vai(e.target.value));
+$('mapa').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vai(b.id.slice(2));$('m-'+uf).focus({preventScroll:true});$('estado').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+const ler=p=>fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!D||d.gerado!==D.gerado){D=d;tudo()}else{topo();mapa()}}).catch(()=>{if(p)$('lead').textContent='Os dados não carregaram. Recarregue a página ou consulte alertas2.inmet.gov.br.'});
+ler(1);setInterval(()=>ler(0),3e5);
+}</script></body></html>

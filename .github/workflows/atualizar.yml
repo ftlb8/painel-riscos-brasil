@@ -1,0 +1,40 @@
+name: Atualizar painel
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: painel
+  cancel-in-progress: false
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Ver se a página está ligada
+        id: pagina
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null); then
+            echo "ligada=sim" >> "$GITHUB_OUTPUT"
+            # a última leitura publicada serve de reserva se uma fonte falhar
+            curl -fsS -m 30 "${url%/}/data.json" -o site/data.json || rm -f site/data.json
+          else
+            echo "GitHub Pages ainda está desligado: só testo a coleta."
+          fi
+      - name: Coletar dados
+        run: python3 coletar.py site/data.json
+      - if: steps.pagina.outputs.ligada == 'sim'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - if: steps.pagina.outputs.ligada == 'sim'
+        uses: actions/deploy-pages@v5
