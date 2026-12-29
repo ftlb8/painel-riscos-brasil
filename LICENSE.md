@@ -9,7 +9,7 @@ Você pode copiar, distribuir e adaptar, desde que:
 - não use para fins comerciais;
 - compartilhe as adaptações com a mesma licença.
 
-Crédito sugerido: "Fonte: Quem se Prepara (https://ftlb8.github.io/painel-riscos-brasil/), licença CC BY-NC-SA 4.0."
+Crédito sugerido: "Fonte: Quem se Prepara (https://quemseprepara.org), licença CC BY-NC-SA 4.0."
 
 A licença não cobre marcas, notícias, dados e outros materiais de terceiros, que seguem as regras de cada fonte. Também não cobre o código de coleta de dados.
 
