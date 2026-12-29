@@ -1,4 +1,4 @@
-name: Atualizar painel
+name: Atualizar site e painel
 on:
   schedule:
     - cron: "13,43 * * * *"
@@ -25,6 +25,7 @@ jobs:
         run: |
           if url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null); then
             echo "ligada=sim" >> "$GITHUB_OUTPUT"
+            base="${url%/}/"; echo "url=${base/#http:/https:}" >> "$GITHUB_OUTPUT"
             # a última leitura publicada serve de reserva se uma fonte falhar
             curl -fsS -m 30 "${url%/}/data.json" -o site/data.json || rm -f site/data.json
           else
@@ -32,6 +33,13 @@ jobs:
           fi
       - name: Coletar dados
         run: python3 coletar.py site/data.json
+      - name: Pôr o endereço do site nas páginas
+        if: steps.pagina.outputs.ligada == 'sim'
+        env:
+          BASE: ${{ steps.pagina.outputs.url }}
+        run: |
+          sed -i "s|__BASE__|$BASE|g" site/*.html site/robots.txt site/sitemap.xml
+          if grep -l "__BASE__" site/*.html site/robots.txt site/sitemap.xml; then exit 1; fi
       - if: steps.pagina.outputs.ligada == 'sim'
         uses: actions/upload-pages-artifact@v5
         with:
