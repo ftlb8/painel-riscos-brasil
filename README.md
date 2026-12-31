@@ -3,7 +3,7 @@
 Site gratuito com guias de preparação para emergências no Brasil e um painel de riscos por estado.
 
 - `site/index.html`: página inicial.
-- `site/emergencias.html`, `crises.html`, `digital.html`, `financeiro.html`, `treino.html` e `apoio.html`: guias, que também podem ser baixados. No site, o endereço vai sem `.html`.
+- `site/emergencias.html`, `crises.html`, `digital.html`, `financeiro.html`, `saude.html` e `apoio.html`: guias, que também podem ser baixados. No site, o endereço vai sem `.html`.
 - `site/guia-*.html` e `site/mulheres.html`: só levam os endereços antigos aos novos.
 - `site/resumo-*.pdf`: resumo de uma folha para imprimir.
 - `site/riscos.html`: painel de riscos.
